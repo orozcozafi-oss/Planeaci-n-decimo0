@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandbox: El Misterio de la Nube</title>
+    <style>
+        :root {
+            --azul-oscuro: #1a1a2e;
+            --violeta: #7209b7;
+            --cian: #4cc9f0;
+            --blanco: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--azul-oscuro);
+            color: var(--blanco);
+            margin: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* Estética de Nubes */
+        .cloud-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: radial-gradient(circle at top, #240046, #1a1a2e);
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        /* Fase de Despegue */
+        .hero-title {
+            font-size: 3rem;
+            color: var(--cian);
+            text-shadow: 0 0 20px rgba(76, 201, 240, 0.5);
+            margin-bottom: 30px;
+        }
+
+        #cloud-container {
+            position: relative;
+            width: 80%;
+            height: 200px;
+            margin-top: 20px;
+        }
+
+        .floating-cloud {
+            position: absolute;
+            background: white;
+            color: var(--azul-oscuro);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            animation: float 4s ease-in-out infinite;
+            box-shadow: 0 5px 15px rgba(255,255,255,0.3);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Tarjetas de Ecosistema */
+        .card-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--cian);
+            border-radius: 15px;
+            padding: 20px;
+            width: 280px;
+            transition: transform 0.3s, background 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            background: rgba(76, 201, 240, 0.2);
+        }
+
+        /* Drag and Drop Game */
+        .drop-zones {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .zone {
+            width: 200px;
+            min-height: 150px;
+            border: 2px dashed var(--blanco);
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .draggable-item {
+            background: var(--violeta);
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: grab;
+        }
+
+        /* Pizarra Colaborativa */
+        .docs-sim {
+            background: white;
+            color: #333;
+            width: 90%;
+            max-width: 600px;
+            height: 250px;
+            border-radius: 5px;
+            position: relative;
+            padding: 20px;
+            text-align: left;
+            overflow: hidden;
+        }
+
+        .cursor {
+            position: absolute;
+            width: 2px;
+            height: 20px;
+            background: var(--violeta);
+            transition: all 0.5s;
+        }
+
+        .input-style {
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            width: 250px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: var(--cian);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cloud-bg"></div>
+
+    <!-- SECCIÓN 1: DESPEGUE -->
+    <section class="section" id="inicio">
+        <h1 class="hero-title">"La nube no existe, es solo la computadora de otra persona"</h1>
+        <div>
+            <input type="text" id="appInput" class="input-style" placeholder="¿Qué apps usas hoy?">
+            <button class="btn" onclick="addCloud()">Subir a la nube</button>
+        </div>
+        <div id="cloud-container"></div>
+    </section>
+
+    <!-- SECCIÓN 2: ECOSISTEMA -->
+    <section class="section">
+        <h2>Explorando el Ecosistema</h2>
+        <div class="card-container">
+            <div class="card">
+                <h3>SaaS</h3>
+                <p>🎬 <strong>Streaming:</strong> Tú solo disfrutas el contenido. (Netflix, Spotify)</p>
+            </div>
+            <div class="card">
+                <h3>PaaS</h3>
+                <p>🎙️ <strong>Estudio:</strong> Te dan las herramientas para crear tu música. (Heroku, Firebase)</p>
+            </div>
+            <div class="card">
+                <h3>IaaS</h3>
+                <p>🏗️ <strong>Terreno:</strong> Te alquilan el espacio y ladrillos para construir. (AWS, Azure)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: GAMIFICACIÓN -->
+    <section class="section">
+        <h2>Simulador de Clasificación</h2>
+        <p>Arrastra los servicios a su categoría correcta</p>
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+            <div class="draggable-item" draggable="true" ondragstart="drag(event)" id="item1">Netflix (SaaS)</div>
+            <div class="draggable-item" draggable="true" ondragstart="drag(event)" id="item2">AWS (IaaS)</div>
+            <div class="draggable-item" draggable="true" ondragstart="drag(event)" id="item3">Google Drive (SaaS)</div>
+        </div>
+        <div class="drop-zones">
+            <div class="zone" ondrop="drop(event)" ondragover="allowDrop(event)"><strong>SaaS / PaaS</strong></div>
+            <div class="zone" ondrop="drop(event)" ondragover="allowDrop(event)"><strong>IaaS</strong></div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: COLABORACIÓN -->
+    <section class="section">
+        <h2>Pizarra de Colaboración</h2>
+        <div class="docs-sim" id="docSim">
+            <div id="fakeCursor" class="cursor"></div>
+            <div id="docContent"></div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 5: QUIZ -->
+    <section class="section">
+        <h2>Aterrizaje: Quiz Final</h2>
+        <div id="quiz">
+            <p id="question">1. ¿Dónde viven realmente tus fotos de la "nube"?</p>
+            <button class="btn" onclick="checkQuiz(true)">En Data Centers gigantes</button>
+            <button class="btn" onclick="checkQuiz(false)">En el cielo/vapor</button>
+            <p id="feedback"></p>
+        </div>
+    </section>
+
+    <script>
+        // Lógica de Nubes Flotantes
+        function addCloud() {
+            const input = document.getElementById('appInput');
+            if (input.value === "") return;
+            
+            const cloud = document.createElement('div');
+            cloud.className = 'floating-cloud';
+            cloud.innerText = input.value;
+            cloud.style.left = Math.random() * 80 + '%';
+            cloud.style.top = Math.random() * 100 + 'px';
+            
+            document.getElementById('cloud-container').appendChild(cloud);
+            input.value = "";
+        }
+
+        // Lógica Drag and Drop
+        function allowDrop(ev) { ev.preventDefault(); }
+        function drag(ev) { ev.dataTransfer.setData("text", ev.target.id); }
+        function drop(ev) {
+            ev.preventDefault();
+            var data = ev.dataTransfer.getData("text");
+            ev.target.appendChild(document.getElementById(data));
+        }
+
+        // Simulación Pizarra Colaborativa
+        const content = [
+            "Ventaja: Acceso desde cualquier lugar...",
+            "Desventaja: Dependencia de internet...",
+            "Ventaja: Actualizaciones automáticas...",
+            "Desventaja: Menos control físico..."
+        ];
+        let line = 0;
+        const docText = document.getElementById('docContent');
+        const cursor = document.getElementById('fakeCursor');
+
+        setInterval(() => {
+            if (line < content.length) {
+                const p = document.createElement('p');
+                p.innerText = content[line];
+                docText.appendChild(p);
+                cursor.style.top = (line * 40 + 20) + "px";
+                cursor.style.left = (Math.random() * 80) + "%";
+                line++;
+            } else {
+                docText.innerHTML = "";
+                line = 0;
+            }
+        }, 3000);
+
+        // Quiz Final
+        function checkQuiz(isCorrect) {
+            const fb = document.getElementById('feedback');
+            if (isCorrect) {
+                fb.innerText = "¡Correcto! Los Data Centers son el corazón físico de la nube.";
+                fb.style.color = "green";
+            } else {
+                fb.innerText = "¡Inténtalo de nuevo! Recuerda que la nube es hardware físico.";
+                fb.style.color = "red";
+            }
+        }
+    </script>
+</body>
+</html>
